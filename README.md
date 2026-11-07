@@ -1,73 +1,101 @@
-# Education Intelligence Platform
-### منصة الذكاء الاصطناعي لهندسة وتدقيق المحتوى التعليمي
+# منصة التعليم المجاني المفتوحة — الجزائر 🇩🇿
+### Free & Open-Source Algerian Educational Platform
 
-[![Architecture](https://img.shields.io/badge/Architecture-Multi--Agent_Pipeline-0A66C2?style=flat-square)](#system-architecture--بنية-النظام)
-[![Verification](https://img.shields.io/badge/Quality_Gate-12--Criteria_Zero_Hallucination-10B981?style=flat-square)](#12-point-verification-engine--محرك-التدقيق)
-[![Runtime](https://img.shields.io/badge/Stack-JavaScript_%7C_Node.js_%7C_HTML5-6366F1?style=flat-square)](#quick-start--التشغيل-السريع)
-[![Bilingual](https://img.shields.io/badge/Language-Arabic_%7C_French_%7C_English-F59E0B?style=flat-square)](#overview--نظرة-عامة)
-
----
-
-## Overview // نظرة عامة
-
-**Education Intelligence Platform** is an end-to-end educational content engineering and curriculum orchestration system. It combines a **multi-agent data harvesting and verification pipeline** (`agents/`, `pipeline/`) with a high-performance interactive learning interface (`index.html`, `app.js`, `server.js`).
-
-Rather than relying on unverified scraping or raw LLM generation, this platform enforces a strict **12-point deterministic quality gate** to eliminate cross-level curriculum leakage, broken resources, and AI hallucinations before publishing structured lessons, summaries, exercises, and exam dossiers.
-
-**منصة هندسة المحتوى التعليمي الذكي** هي منظومة متكاملة تجمع بين **خط أنابيب متعدد الوكلاء (`agents/` و `pipeline/`)** لاستخلاص وتصنيف الموارد التعليمية، وبين **واجهة تعليمية تفاعلية** تعرض الدروس، الملخصات، التمارين، والشروحات المرئية بعد مرورها عبر محرك تدقيق صارم من 12 معياراً لضمان دقة المناهج وانعدام الهلوسة (Zero Hallucination).
+[![Mission](https://img.shields.io/badge/Mission-100%25_Free_%26_Open_Education_in_Algeria-10B981?style=flat-square)](#رسالة-المشروع--mission--vision)
+[![Coverage](https://img.shields.io/badge/Current_Levels-4_متوسط_(BEM)_%7C_3_ثانوي_آداب_(BAC)-0A66C2?style=flat-square)](#الأطوار-والمحتوى-المتوفر-حالياً--current-curriculum-coverage)
+[![Contributions](https://img.shields.io/badge/Contributors-Welcome_&_Needed!-F59E0B?style=flat-square)](#نداء-للمساهمين--call-for-contributors)
+[![Quality Gate](https://img.shields.io/badge/Verification-12--Point_Quality_Audit-6366F1?style=flat-square)](#معايير-جودة-المحتوى--content-quality-standards)
 
 ---
 
-## System Architecture // بنية النظام
+## 🎯 رسالة المشروع // Mission & Vision
+
+### 🇩🇿 بالعربية (المبادرة والهدف الخيري)
+تم تطوير هذا المشروع كمبادرة **تعليمية خيرية ومجانية 100% ومفتوحة المصدر** بهدف **كسر احتكار المنصات التعليمية المدفوعة في الجزائر**، وتوفير بديل مجاني، منظم، وعالي الجودة لجميع التلاميذ والطلبة دون أي اشتراكات أو قيود مالية.
+
+تجمع المنصة في مكان واحد بين الدروس المصورة، الملخصات المركزة، التمارين المحلولة، ومواضيع الامتحانات الرسمية (شهادة التعليم المتوسط `BEM` وشهادة البكالوريا `BAC`) مرتبطة بدقة مع البرنامج الدراسي الرسمي لوزارة التربية الوطنية الجزائرية.
+
+### 🌍 In English
+This repository hosts a **free, non-profit, open-source educational platform built for students in Algeria**. It was created as a charitable initiative to **counter the monopoly of expensive paid tutoring platforms** and provide free, structured, high-quality access to curriculum-aligned lessons, summaries, exercises, and national exam preparation.
+
+---
+
+## 📚 الأطوار والمحتوى المتوفر حالياً // Current Curriculum Coverage
+
+تغطي المنصة في نسختها الحالية طورين أساسيين من الامتحانات الرسمية:
+
+| الطور التعليمي (Level) | الشعبة / المستوى (Stream) | الحالة (Status) |
+| :--- | :--- | :---: |
+| **السنة الرابعة متوسط (`4 متوسط — BEM`)** | جميع المواد الأساسية المقررة في شهادة التعليم المتوسط | ✅ **متوفر ومفعل** |
+| **السنة الثالثة ثانوي (`3 ثانوي — BAC`)** | **شعبة آداب وفلسفة / لغات أجنبية** | ✅ **متوفر ومفعل** |
+| **السنة الثالثة ثانوي (`3 ثانوي — BAC`)** | شعبة علوم تجريبية / رياضيات / تقني رياضي / تسيير واقتصاد | 🤝 **مفتوح للمساهمين!** |
+| **باقي سنوات المتوسط والثانوي (`1-3 متوسط` / `1-2 ثانوي`)** | جميع الشعب والمواد | 🤝 **مفتوح للمساهمين!** |
+
+---
+
+## 🤝 نداء للمساهمين // Call for Contributors (ساهم معنا في نشر العلم!)
+
+> **نحن بحاجة إلى مساهمتك!** هذا المشروع وقفي/مفتوح المصدر لجميع أبناء الجزائر. سواء كنت **مطور برمجيات (Developer)**، **أستاذاً (Teacher)**، أو **طالباً متفوقاً (Student)**، يمكنك المساهمة معنا لتوسيع المنصة لتشمل جميع الأطوار والشعب الدراسية!
+
+### كيف يمكنك المساهمة؟ (How You Can Help)
+1. **إضافة شعب وأطوار جديدة (Curriculum Expansion):**
+   - إضافة دروس وموارد **السنة الثالثة ثانوي — علوم تجريبية، رياضيات، تقني رياضي، وتسيير واقتصاد**.
+   - إضافة دروس السنوات الأولى والثانية ثانوي، وسنوات الطور المتوسط (`1، 2، 3 متوسط`).
+2. **إثراء المحتوى التعليمي (Content Curation):**
+   - اقتراح أو إضافة روابط فيديوهات شرح ممتازة، ملخصات PDF، وسلاسل تمارين ومواضيع بكالوريا/بيام محلولة في ملفات البيانات داخل مجلد `data/`.
+3. **تطوير المنصة تقنياً (Frontend & Platform Engineering):**
+   - تحسين تجربة المستخدم على الهواتف الذكية (Mobile UX)، دعم التصفح بدون إنترنت (`PWA / Offline Mode`)، وإضافة اختبارات تفاعلية قصيرة (`Quizzes`).
+
+👉 **للبدء فوراً:** تصفح قائمة [**المهام المفتوحة للمساهمة (Issues)**](https://github.com/badrbel/education/issues) أو اقرأ دليل المساهمة في ملف [CONTRIBUTING.md](CONTRIBUTING.md).
+
+---
+
+## 🗂️ بنية المشروع // Repository Structure
 
 ```text
 education/
-├── agents/                          # Specialized AI agents for curriculum mapping & auditing
-├── pipeline/                        # Automated ingestion, deduplication & verification workflows
-├── data/                            # Structured curriculum modules & subject taxonomies
-├── assets/ & thumbnails/            # Optimized visual assets & media previews
-├── index.html                       # Interactive Student & Educator Command UI
-├── app.js                           # Client-side state engine, filtering & lesson player
-├── styles.css                       # Responsive RTL/LTR design system
-├── server.js                        # Lightweight Node.js local development server
-└── *_REPORT.md                      # Automated data completeness & quality audit logs
+├── data/                            # قاعدة بيانات الدروس، المواد، والموارد التعليمية (JSON/JS)
+├── agents/ & pipeline/              # أدوات جمع وفحص وتدقيق الروابط والمحتوى التعليمي آلياً
+├── assets/ & thumbnails/            # الصور المصغرة والملفات البصرية للمنصة
+├── index.html                       # الواجهة الرئيسية للمنصة التعليمية
+├── app.js                           # محرك العرض والفلترة حسب الطور والمادة والدرس
+├── styles.css                       # تصميم متجاوب يدعم العربية (RTL) واللغات الأجنبية
+└── server.js                        # خادم محلي خفيف للتشغيل والتطوير (Node.js)
 ```
 
 ---
 
-## 12-Point Verification Engine // محرك التدقيق (12 معياراً)
+## 🛡️ معايير جودة المحتوى // Content Quality Standards (12-Point Audit)
 
-Every educational resource processed by the pipeline is validated against 12 automated criteria prior to deployment:
-
-1. **Curriculum Level Alignment:** Strict verification against target grade syllabi.
-2. **Subject Classification:** Accurate mapping across core academic subjects.
-3. **Lesson ID Integrity:** Direct binding to canonical lesson identifiers (`lessonId`).
-4. **Resource Type Validation:** Categorization into `video`, `exam`, `summary`, `exercise`, or `review`.
-5. **Direct URL Resolution:** Elimination of search redirect URLs or generic channel links.
-6. **Zero Search-Query Leakage:** Rejection of unverified query strings.
-7. **Media Identifier Validation:** Cryptographic/format validation of media IDs and thumbnails.
-8. **Duplicate Suppression:** Cross-lesson deduplication of identical resources.
-9. **Educator & Source Attribution:** Verification of subject-matter specialization.
-10. **Zero-Hallucination Policy:** Strict schema enforcement with no synthetic placeholder URLs.
-11. **Cross-Level Leakage Prevention:** Automated filtering of adjacent grade material.
-12. **Title-to-Lesson Semantic Coherence:** Verification that content titles match the assigned lesson scope.
+لضمان تفوق المنصة على البدائل المدفوعة، يمر كل مورد تعليمي بـ **12 معيار تدقيق**:
+1. المطابقة التامة للمنهاج الرسمي للطور والشعبة.
+2. التصنيف الصحيح للمادة الدراسية.
+3. الربط المباشر بمعرف الدرس (`lessonId`).
+4. تحديد نوع المورد بدقة (`video`, `exam`, `summary`, `exercise`, `review`).
+5. روابط مباشرة صالحة بدون صفحات إعادة توجيه أو إعلانات مضللة.
+6. خلو الروابط من نتائج البحث العشوائية.
+7. سلامة معرفات الوسائط والصور المصغرة.
+8. منع تكرار نفس المورد في أكثر من موضع.
+9. توثيق اسم الأستاذ أو المصدر التعليمي الموثوق.
+10. منع الروابط الوهمية أو غير الفعالة.
+11. عدم خلط دروس طور بطور آخر.
+12. تطابق عنوان المورد مع محتوى الدرس الفعلي.
 
 ---
 
-## Quick Start // التشغيل السريع
+## 🚀 التشغيل المحلي // Quick Start
 
 ```bash
-# Run the local development server
+# تشغيل الخادم المحلي
 node server.js
 ```
-
-Or open `index.html` directly in any modern browser.
+أو افتح ملف `index.html` مباشرة في المتصفح.
 
 ---
 
 <div align="center">
 
-**Engineered by [Belaidouni Badr Islam](https://github.com/badrbel)**  
-*Research. Engineer. Experiment. Build.*
+**مبادرة مفتوحة المصدر بإشراف [Belaidouni Badr Islam](https://github.com/badrbel)**  
+*صدقة جارية ومبادرة مجانية لخدمة التلميذ والطالب الجزائري — مساهمتك تصنع الفرق!*
 
 </div>
