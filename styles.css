@@ -1,5 +1,7 @@
 /* ============================================================
    mordix_ai — ملف التنسيقات ونظام التصميم عالي الوضوح والحدة (High-Contrast Design System)
+   Copyright (c) 2026 Belaidouni Badr Islam (@badrbel) — Project: mordix_ai
+   License (LICENSE): Free non-commercial use only; selling, renaming mordix_ai, or removing developer credit is strictly prohibited.
    تصميم تعليمي عصري، عالي التباين والحدة، فائق الوضوح وبدون أي إيموجيات
 ============================================================ */
 
@@ -110,7 +112,65 @@
   font-weight: 800 !important;
 }
 
-/* بطاقات اختيار الشعبة في شاشة الإعداد الأول (Onboarding Branch Cards) */
+/* بطاقات اختيار الشعبة والمستوى في شاشة الإعداد الأول (Onboarding UI) */
+.onboarding-hero-band {
+  background: linear-gradient(135deg, #073869 0%, #03589f 52%, #0284c7 100%);
+}
+
+.onboarding-hero-band::before {
+  content: '';
+  position: absolute;
+  inset: -40% -20% auto auto;
+  width: 260px;
+  height: 260px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0) 70%);
+  pointer-events: none;
+}
+
+.onboarding-level-card {
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.2s ease,
+              background-color 0.2s ease,
+              box-shadow 0.2s ease;
+  user-select: none;
+}
+
+.onboarding-level-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-brand-500) !important;
+  background-color: #f8fbff !important;
+  box-shadow: 0 8px 20px -6px rgba(3, 88, 159, 0.16);
+}
+
+.onboarding-level-card.is-selected-level {
+  border-color: var(--color-brand-700) !important;
+  background-color: #eff6ff !important;
+  box-shadow: 0 0 0 3px rgba(3, 88, 159, 0.18), 0 10px 22px -6px rgba(3, 88, 159, 0.22);
+}
+
+.onboarding-level-card.is-selected-level .ob-check-dot {
+  background-color: var(--color-brand-700);
+  border-color: var(--color-brand-700);
+}
+
+.onboarding-level-card.is-selected-level .ob-check-dot svg {
+  opacity: 1;
+}
+
+/* إخفاء عناصر التنقل غير اللازمة أثناء الإعداد الأول لتجربة مركزة */
+body.onboarding-active #header-nav-tabs,
+body.onboarding-active #user-badge,
+body.onboarding-active #btn-restart,
+body.onboarding-active header button[onclick="openStudentSettings()"],
+body.onboarding-active #mobile-bottom-nav {
+  display: none !important;
+}
+
+body.onboarding-active {
+  padding-bottom: 0 !important;
+}
+
 .onboarding-branch-card {
   transition: all var(--transition-normal);
   user-select: none;
@@ -944,10 +1004,170 @@
     padding: 0.875rem;
   }
   .calc-input {
-    font-size: 0.8125rem;
+    font-size: 16px !important;
     padding-left: 0.5rem;
     padding-right: 0.5rem;
   }
 }
 /* ==================== / 4AM GRADE & BEM CALCULATOR ==================== */
+
+/* ============================================================
+   15. MOBILE-FIRST UX POLISH & PRINT / PDF EXPORT (2026)
+============================================================ */
+html, body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+@media (max-width: 767px) {
+  main {
+    padding-bottom: 5.5rem !important;
+  }
+
+  #mobile-bottom-nav {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  input, select, textarea, .calc-input {
+    font-size: 16px !important;
+  }
+
+  .whatsapp-float-container {
+    bottom: 80px !important;
+    left: 14px !important;
+    z-index: 45;
+  }
+
+  .whatsapp-fab {
+    width: 48px !important;
+    height: 48px !important;
+  }
+
+  .whatsapp-fab svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .whatsapp-tooltip {
+    bottom: 60px;
+    width: calc(100vw - 28px);
+    max-width: 320px;
+  }
+
+  #exercise-detail-modal > div,
+  #student-settings-modal > div,
+  #notice-modal > div {
+    max-height: 90dvh;
+    overflow-y: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  button, a.button, .btn-touch {
+    min-height: 44px;
+  }
+
+  /* Fix negative-margin emblem clipping on narrow phones */
+  .mordix-subject-card,
+  .subject-card {
+    padding: 0.875rem 0.9rem !important;
+    gap: 0.625rem !important;
+    overflow: hidden;
+  }
+
+  .mordix-subject-emblem-wrap {
+    width: 54px !important;
+    height: 54px !important;
+    margin: 0 !important;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+  }
+
+  /* Convert oversized rotated corner ribbon to compact pill badge on mobile */
+  .corner-ribbon-wrap {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    width: auto !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .corner-ribbon {
+    position: static !important;
+    transform: none !important;
+    width: auto !important;
+    left: auto !important;
+    top: auto !important;
+    padding: 4px 10px !important;
+    font-size: 0.7rem !important;
+    border-radius: 9999px !important;
+    letter-spacing: 0;
+  }
+
+  /* Prevent header badges inside screen cards from colliding with top-left badge */
+  #screen-subject-detail .pl-20,
+  #screen-lesson-hub .pl-20,
+  #screen-lesson-videos .pl-20,
+  #screen-resource-viewer .pl-20,
+  #screen-lessons-index .pl-20,
+  #screen-lesson-exercises .pl-20,
+  #screen-resource-index .pl-20 {
+    padding-left: 0 !important;
+    padding-top: 2.25rem;
+    justify-content: flex-start !important;
+  }
+
+  /* Wrap breadcrumb pills cleanly on narrow screens */
+  #screen-subject-detail .inline-flex.rounded-full,
+  #screen-lesson-hub .inline-flex.rounded-full,
+  #screen-lesson-videos .inline-flex.rounded-full,
+  #screen-resource-viewer .inline-flex.rounded-full,
+  #screen-lessons-index .inline-flex.rounded-full,
+  #screen-lesson-exercises .inline-flex.rounded-full,
+  #screen-resource-index .inline-flex.rounded-full {
+    flex-wrap: wrap;
+    justify-content: center;
+    border-radius: 1rem;
+    row-gap: 0.25rem;
+    max-width: 100%;
+  }
+
+  /* Category cards fit 2-up cleanly on phones */
+  .category-card {
+    width: calc(50% - 0.75rem) !important;
+    min-width: 130px;
+    height: 4.75rem !important;
+  }
+
+  /* Viewer tabs stack cleanly on narrow phones */
+  #viewer-tab-problem,
+  #viewer-tab-solution {
+    flex: 1 1 135px;
+    justify-content: center;
+    padding: 0.625rem 0.75rem !important;
+    font-size: 0.78rem !important;
+  }
+}
+
+@media print {
+  header,
+  footer,
+  #mobile-bottom-nav,
+  #whatsapp-float,
+  .corner-ribbon-wrap,
+  button {
+    display: none !important;
+  }
+
+  body, main {
+    background: #ffffff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .shadow-xl, .shadow-md, .shadow-sm {
+    box-shadow: none !important;
+  }
+}
+
 

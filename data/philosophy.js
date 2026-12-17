@@ -3106,7 +3106,7 @@ window.PlatformData['الفلسفة'] = {
   "baccalaureate": [
     {
       "id": 2026,
-      "title": "موضوع  الفلسفة - \n                        شعبة آ ف -         \n        شهادة البكالوريا        \n        2026\n    \n    \n\n\n    \n    \n         3\n    \n    \n         1\n    \n\n\n    \n    \n        حل ",
+      "title": "موضوع الفلسفة — شعبة آداب وفلسفة — شهادة البكالوريا 2026",
       "tag": "دورة رسمية",
       "year": 2026,
       "url": "https://www.dzexams.com/ar/bac/philosophie/lp",
@@ -3114,7 +3114,7 @@ window.PlatformData['الفلسفة'] = {
     },
     {
       "id": 2025,
-      "title": "موضوع  الفلسفة - \n                        شعبة آ ف -         \n        شهادة البكالوريا        \n        2025\n    \n    \n\n\n    \n    \n         0\n    \n    \n         0\n    \n\n\n    \n    \n        حل ",
+      "title": "موضوع الفلسفة — شعبة آداب وفلسفة — شهادة البكالوريا 2025",
       "tag": "دورة رسمية",
       "year": 2025,
       "url": "https://www.dzexams.com/ar/bac/philosophie/lp",
@@ -3122,7 +3122,7 @@ window.PlatformData['الفلسفة'] = {
     },
     {
       "id": 2024,
-      "title": "موضوع  الفلسفة - \n                        شعبة آ ف -         \n        شهادة البكالوريا        \n        2024\n    \n    \n\n\n    \n    \n         0\n    \n    \n         0\n    \n\n\n    \n    \n        حل ",
+      "title": "موضوع الفلسفة — شعبة آداب وفلسفة — شهادة البكالوريا 2024",
       "tag": "دورة رسمية",
       "year": 2024,
       "url": "https://www.dzexams.com/ar/bac/philosophie/lp",
@@ -3130,7 +3130,7 @@ window.PlatformData['الفلسفة'] = {
     },
     {
       "id": 2023,
-      "title": "موضوع  الفلسفة - \n                        شعبة آ ف -         \n        شهادة البكالوريا        \n        2023\n    \n    \n\n\n    \n    \n         0\n    \n    \n         0\n    \n\n\n    \n    \n        حل ",
+      "title": "موضوع الفلسفة — شعبة آداب وفلسفة — شهادة البكالوريا 2023",
       "tag": "دورة رسمية",
       "year": 2023,
       "url": "https://www.dzexams.com/ar/bac/philosophie/lp",
@@ -3138,7 +3138,7 @@ window.PlatformData['الفلسفة'] = {
     },
     {
       "id": 2022,
-      "title": "موضوع  الفلسفة - \n                        شعبة آ ف -         \n        شهادة البكالوريا        \n        2022\n    \n    \n\n\n    \n    \n         1\n    \n    \n         1\n    \n\n\n    \n    \n        حل ",
+      "title": "موضوع الفلسفة — شعبة آداب وفلسفة — شهادة البكالوريا 2022",
       "tag": "دورة رسمية",
       "year": 2022,
       "url": "https://www.dzexams.com/ar/bac/philosophie/lp",
@@ -3146,7 +3146,7 @@ window.PlatformData['الفلسفة'] = {
     },
     {
       "id": 2021,
-      "title": "موضوع  الفلسفة - \n                        شعبة آ ف -         \n        شهادة البكالوريا        \n        2021\n    \n    \n\n\n    \n    \n         0\n    \n    \n         0\n    \n\n\n    \n    \n        حل ",
+      "title": "موضوع الفلسفة — شعبة آداب وفلسفة — شهادة البكالوريا 2021",
       "tag": "دورة رسمية",
       "year": 2021,
       "url": "https://www.dzexams.com/ar/bac/philosophie/lp",
@@ -3154,7 +3154,7 @@ window.PlatformData['الفلسفة'] = {
     },
     {
       "id": 2020,
-      "title": "موضوع  الفلسفة - \n                        شعبة آ ف -         \n        شهادة البكالوريا        \n        2020\n    \n    \n\n\n    \n    \n         0\n    \n    \n         0\n    \n\n\n    \n    \n        حل ",
+      "title": "موضوع الفلسفة — شعبة آداب وفلسفة — شهادة البكالوريا 2020",
       "tag": "دورة رسمية",
       "year": 2020,
       "url": "https://www.dzexams.com/ar/bac/philosophie/lp",
@@ -3162,7 +3162,7 @@ window.PlatformData['الفلسفة'] = {
     },
     {
       "id": 2019,
-      "title": "موضوع  الفلسفة - \n                        شعبة آ ف -         \n        شهادة البكالوريا        \n        2019\n    \n    \n\n\n    \n    \n         0\n    \n    \n         0\n    \n\n\n    \n    \n        حل ",
+      "title": "موضوع الفلسفة — شعبة آداب وفلسفة — شهادة البكالوريا 2019",
       "tag": "دورة رسمية",
       "year": 2019,
       "url": "https://www.dzexams.com/ar/bac/philosophie/lp",
@@ -3170,7 +3170,7 @@ window.PlatformData['الفلسفة'] = {
     },
     {
       "id": 2018,
-      "title": "موضوع  الفلسفة - \n                        شعبة آ ف -         \n        شهادة البكالوريا        \n        2018\n    \n    \n\n\n    \n    \n         0\n    \n    \n         0\n    \n\n\n    \n    \n        حل ",
+      "title": "موضوع الفلسفة — شعبة آداب وفلسفة — شهادة البكالوريا 2018",
       "tag": "دورة رسمية",
       "year": 2018,
       "url": "https://www.dzexams.com/ar/bac/philosophie/lp",
@@ -3178,7 +3178,7 @@ window.PlatformData['الفلسفة'] = {
     },
     {
       "id": 2017,
-      "title": "موضوع  الفلسفة - \n                        شعبة آ ف -         \n        شهادة البكالوريا        \n        2017\n    \n    \n\n\n    \n    \n         0\n    \n    \n         0\n    \n\n\n    \n    \n        حل ",
+      "title": "موضوع الفلسفة — شعبة آداب وفلسفة — شهادة البكالوريا 2017",
       "tag": "دورة رسمية",
       "year": 2017,
       "url": "https://www.dzexams.com/ar/bac/philosophie/lp",
@@ -3186,7 +3186,7 @@ window.PlatformData['الفلسفة'] = {
     },
     {
       "id": 2016,
-      "title": "موضوع  الفلسفة - \n                        شعبة آ ف -         \n        شهادة البكالوريا        \n        2016\n    \n    \n\n\n    \n    \n         1\n    \n    \n         0\n    \n\n\n    \n    \n        حل ",
+      "title": "موضوع الفلسفة — شعبة آداب وفلسفة — شهادة البكالوريا 2016",
       "tag": "دورة رسمية",
       "year": 2016,
       "url": "https://www.dzexams.com/ar/bac/philosophie/lp",
@@ -3194,7 +3194,7 @@ window.PlatformData['الفلسفة'] = {
     },
     {
       "id": 2015,
-      "title": "موضوع  الفلسفة - \n                        شعبة آ ف -         \n        شهادة البكالوريا        \n        2015\n    \n    \n\n\n    \n    \n         0\n    \n    \n         0\n    \n\n\n    \n    \n        حل ",
+      "title": "موضوع الفلسفة — شعبة آداب وفلسفة — شهادة البكالوريا 2015",
       "tag": "دورة رسمية",
       "year": 2015,
       "url": "https://www.dzexams.com/ar/bac/philosophie/lp",
@@ -3202,7 +3202,7 @@ window.PlatformData['الفلسفة'] = {
     },
     {
       "id": 2014,
-      "title": "موضوع  الفلسفة - \n                        شعبة آ ف -         \n        شهادة البكالوريا        \n        2014\n    \n    \n\n\n    \n    \n         0\n    \n    \n         0\n    \n\n\n    \n    \n        حل ",
+      "title": "موضوع الفلسفة — شعبة آداب وفلسفة — شهادة البكالوريا 2014",
       "tag": "دورة رسمية",
       "year": 2014,
       "url": "https://www.dzexams.com/ar/bac/philosophie/lp",
@@ -3210,7 +3210,7 @@ window.PlatformData['الفلسفة'] = {
     },
     {
       "id": 2013,
-      "title": "موضوع  الفلسفة - \n                        شعبة آ ف -         \n        شهادة البكالوريا        \n        2013\n    \n    \n\n\n    \n    \n         0\n    \n    \n         0\n    \n\n\n    \n    \n        حل ",
+      "title": "موضوع الفلسفة — شعبة آداب وفلسفة — شهادة البكالوريا 2013",
       "tag": "دورة رسمية",
       "year": 2013,
       "url": "https://www.dzexams.com/ar/bac/philosophie/lp",
@@ -3218,7 +3218,7 @@ window.PlatformData['الفلسفة'] = {
     },
     {
       "id": 2012,
-      "title": "موضوع  الفلسفة - \n                        شعبة آ ف -         \n        شهادة البكالوريا        \n        2012\n    \n    \n\n\n    \n    \n         0\n    \n    \n         0\n    \n\n\n    \n    \n        حل ",
+      "title": "موضوع الفلسفة — شعبة آداب وفلسفة — شهادة البكالوريا 2012",
       "tag": "دورة رسمية",
       "year": 2012,
       "url": "https://www.dzexams.com/ar/bac/philosophie/lp",
@@ -3226,7 +3226,7 @@ window.PlatformData['الفلسفة'] = {
     },
     {
       "id": 2011,
-      "title": "موضوع  الفلسفة - \n                        شعبة آ ف -         \n        شهادة البكالوريا        \n        2011\n    \n    \n\n\n    \n    \n         1\n    \n    \n         0\n    \n\n\n    \n    \n        حل ",
+      "title": "موضوع الفلسفة — شعبة آداب وفلسفة — شهادة البكالوريا 2011",
       "tag": "دورة رسمية",
       "year": 2011,
       "url": "https://www.dzexams.com/ar/bac/philosophie/lp",
@@ -3234,7 +3234,7 @@ window.PlatformData['الفلسفة'] = {
     },
     {
       "id": 2010,
-      "title": "موضوع  الفلسفة - \n                        شعبة آ ف -         \n        شهادة البكالوريا        \n        2010\n    \n    \n\n\n    \n    \n         1\n    \n    \n         1\n    \n\n\n    \n    \n        حل ",
+      "title": "موضوع الفلسفة — شعبة آداب وفلسفة — شهادة البكالوريا 2010",
       "tag": "دورة رسمية",
       "year": 2010,
       "url": "https://www.dzexams.com/ar/bac/philosophie/lp",
@@ -3242,7 +3242,7 @@ window.PlatformData['الفلسفة'] = {
     },
     {
       "id": 2009,
-      "title": "موضوع  الفلسفة - \n                        شعبة آ ف -         \n        شهادة البكالوريا        \n        2009\n    \n    \n\n\n    \n    \n         1\n    \n    \n         0\n    \n\n\n    \n    \n        حل ",
+      "title": "موضوع الفلسفة — شعبة آداب وفلسفة — شهادة البكالوريا 2009",
       "tag": "دورة رسمية",
       "year": 2009,
       "url": "https://www.dzexams.com/ar/bac/philosophie/lp",
@@ -3250,7 +3250,7 @@ window.PlatformData['الفلسفة'] = {
     },
     {
       "id": 2008,
-      "title": "موضوع  الفلسفة - \n                        شعبة آ ف -         \n        شهادة البكالوريا        \n        2008\n    \n    \n\n\n    \n    \n         2\n    \n    \n         0\n    \n\n\n    \n    \n        حل ",
+      "title": "موضوع الفلسفة — شعبة آداب وفلسفة — شهادة البكالوريا 2008",
       "tag": "دورة رسمية",
       "year": 2008,
       "url": "https://www.dzexams.com/ar/bac/philosophie/lp",
