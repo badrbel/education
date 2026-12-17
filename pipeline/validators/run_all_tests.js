@@ -24,7 +24,7 @@ const tests = [
   'pipeline/validators/bem_2010_2025_test.js'
 ];
 
-const nodeCmd = 'C:/Users/mad/AppData/Roaming/Antigravity/bin/agy-node.cmd';
+const nodeCmd = process.execPath;
 let allPassed = true;
 const failedTests = [];
 

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="infoBg" x1="16" y1="12" x2="112" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0ea5e9"/>
+      <stop offset="55%" stop-color="#026fc5"/>
+      <stop offset="100%" stop-color="#1e3a8a"/>
+    </linearGradient>
+    <linearGradient id="screenGlow" x1="30" y1="34" x2="98" y2="82" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+  </defs>
+  <circle cx="64" cy="64" r="60" fill="url(#infoBg)"/>
+  <circle cx="64" cy="64" r="55" stroke="rgba(255,255,255,0.28)" stroke-width="2.5"/>
+  <!-- Monitor Frame -->
+  <rect x="26" y="32" width="76" height="52" rx="9" fill="#f8fafc" stroke="#bae6fd" stroke-width="2"/>
+  <rect x="31" y="37" width="66" height="42" rx="5" fill="url(#screenGlow)"/>
+  <!-- Code Prompt -->
+  <path d="M42 50L50 58L42 66" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="56" y1="66" x2="72" y2="66" stroke="#34d399" stroke-width="4" stroke-linecap="round"/>
+  <line x1="56" y1="53" x2="84" y2="53" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+  <!-- Stand -->
+  <rect x="56" y="84" width="16" height="9" rx="2" fill="#e2e8f0"/>
+  <rect x="44" y="92" width="40" height="6" rx="3" fill="#f8fafc"/>
+</svg>

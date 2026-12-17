@@ -2,7 +2,7 @@
  * أداة تطوير واختبار محلي فقط (Development-Only Local Server Utility)
  * 
  * تنبيه هام للإنتاج:
- * منصة ألماد التعليمية (ELMED) منصة ثابته بالكامل (100% Static Web Application)
+ * المنصة التعليمية الجزائرية المفتوحة (Algerian Open Education Platform) منصة ثابتة بالكامل (100% Static Web Application)
  * مصممة للنشر المباشر عبر GitHub Pages دون أي خادم Node.js أو Backend في الإنتاج.
  * 
  * هذا الملف مخصص حصرياً للمطورين الذين يرغبون في معاينة الموقع محلياً عبر HTTP
@@ -90,7 +90,7 @@ const server = http.createServer((req, res) => {
 
 server.listen(PORT, '127.0.0.1', () => {
   console.log('====================================================');
-  console.log('  خادم منصة ألماد التعليمية المحلي يعمل بنجاح');
+  console.log('  خادم المنصة التعليمية الجزائرية المفتوحة يعمل بنجاح');
   console.log(`  الرابط المحلي: http://localhost:${PORT}`);
   console.log('  ترويسة الأمان: Referrer-Policy: strict-origin-when-cross-origin');
   console.log('  حالة مشغل YouTube: مهيأ بالكامل لمنع Error 153');

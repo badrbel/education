@@ -198,7 +198,7 @@ function runTest() {
   const sourceBadge = getOrCreateElement('viewer-source-badge-container');
 
   assert(problemPane.innerHTML.includes('الموضوع الأصلي متوفر كاملاً'), 'Case B problem pane renders official external source card');
-  assert(sourceBadge.innerHTML.includes('مصدر رسمي معتمد'), 'Source badge indicates official source');
+  assert(sourceBadge.innerHTML.includes('مورد خارجي') || sourceBadge.innerHTML.includes('مصدر رسمي') || sourceBadge.innerHTML.includes('محتوى تعليمي أصلي'), 'Source badge renders honest source attribution');
   assert(!problemPane.classList.contains('hidden'), 'Problem pane is visible by default');
   assert(solutionPane.classList.contains('hidden'), 'Solution pane is hidden by default');
 

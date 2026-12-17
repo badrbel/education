@@ -2776,12 +2776,12 @@ window.PlatformData['اللغة الإنجليزية'] = {
         },
         {
           "title": "الأسئلة المتكررة في البكالوريا",
-          "thumbnail": "thumbnails/thumb_eng_rev_16.jpg",
+          "thumbnail": "",
           "duration": "25:00"
         },
         {
           "title": "مراجعة شاملةمختصرة ومبسطة لوحدة Education in The World",
-          "thumbnail": "thumbnails/thumb_eng_rev_17.jpg",
+          "thumbnail": "",
           "duration": "25:00"
         }
       ]
@@ -2791,7 +2791,7 @@ window.PlatformData['اللغة الإنجليزية'] = {
       "videos": [
         {
           "title": "ملخص لكل قواعد الانجليزية",
-          "thumbnail": "thumbnails/thumb_eng_rev_18.jpg",
+          "thumbnail": "",
           "duration": "25:00"
         },
         {

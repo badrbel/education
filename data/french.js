@@ -2027,7 +2027,7 @@ window.PlatformData['اللغة الفرنسية'] = {
         },
         {
           "title": "المراجعة الشاملة للفرنسية 04",
-          "thumbnail": "thumbnails/thumb_fr_rev_5.jpg",
+          "thumbnail": "",
           "duration": "25:00"
         },
         {

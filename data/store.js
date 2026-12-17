@@ -30,48 +30,92 @@ const PlatformStore = {
   },
 
   /**
-   * جلب كافة المواد المسجلة في المنصة حسب المستوى (3as أو 4am)
+   * جلب خريطة المواد الخاصة بطور محدد
    */
-  getAllSubjects(levelId) {
-    const lvl = levelId || (typeof window !== 'undefined' && window.appState && window.appState.level) || '3as';
-    if (lvl === '4am' && typeof window !== 'undefined' && window.PlatformData4AM) {
-      return Object.values(window.PlatformData4AM);
-    }
-    return Object.values((typeof window !== 'undefined' && window.PlatformData) || {});
+  _getLevelDataMap(levelId) {
+    if (typeof window === 'undefined') return {};
+    if (levelId === '1am') return window.PlatformData1AM || {};
+    if (levelId === '2am') return window.PlatformData2AM || {};
+    if (levelId === '3am') return window.PlatformData3AM || {};
+    if (levelId === '4am') return window.PlatformData4AM || {};
+    if (levelId === '1as') return window.PlatformData1AS || {};
+    return window.PlatformData || {};
   },
 
   /**
-   * جلب بيانات مادة محددة بالاسم أو المعرف مع مراعاة المستوى
+   * جلب كافة المواد المسجلة في المنصة حسب المستوى (3am | 4am | 1as | 3as)
+   */
+  getAllSubjects(levelId) {
+    const lvl = levelId || (typeof window !== 'undefined' && window.appState && window.appState.level) || '3as';
+    return Object.values(this._getLevelDataMap(lvl));
+  },
+
+  /**
+   * جلب بيانات مادة محددة بالاسم أو المعرف مع مراعاة المستوى وعزل الأطوار
    */
   getSubject(subjectName, levelId) {
     const lvl = levelId || (typeof window !== 'undefined' && window.appState && window.appState.level) || null;
+    const findInMap = (map, key) => {
+      if (!map) return null;
+      if (map[key]) return map[key];
+      return Object.values(map).find(s => s.id === key || s.name === key || s.title === key) || null;
+    };
 
     if (!subjectName) {
+      if (lvl === '1am' && typeof window !== 'undefined' && window.PlatformData1AM) {
+        return window.PlatformData1AM['arabic_1am'] || Object.values(window.PlatformData1AM)[0];
+      }
+      if (lvl === '2am' && typeof window !== 'undefined' && window.PlatformData2AM) {
+        return window.PlatformData2AM['arabic_2am'] || Object.values(window.PlatformData2AM)[0];
+      }
+      if (lvl === '3am' && typeof window !== 'undefined' && window.PlatformData3AM) {
+        return window.PlatformData3AM['arabic_3am'] || Object.values(window.PlatformData3AM)[0];
+      }
       if (lvl === '4am' && typeof window !== 'undefined' && window.PlatformData4AM) {
         return window.PlatformData4AM['math_4am'] || Object.values(window.PlatformData4AM)[0];
+      }
+      if (lvl === '1as' && typeof window !== 'undefined' && window.PlatformData1AS) {
+        return window.PlatformData1AS['arabic_1as'] || Object.values(window.PlatformData1AS)[0];
       }
       return (typeof window !== 'undefined' && window.PlatformData) ? window.PlatformData['الفلسفة'] : null;
     }
 
-    // فحص 4AM أولاً إذا كان المستوى 4AM أو المعرف مخصصاً لـ 4AM
-    if ((lvl === '4am' || String(subjectName).endsWith('_4am')) && typeof window !== 'undefined' && window.PlatformData4AM) {
-      if (window.PlatformData4AM[subjectName]) return window.PlatformData4AM[subjectName];
-      const match4am = Object.values(window.PlatformData4AM).find(s => s.id === subjectName || s.name === subjectName || s.title === subjectName);
-      if (match4am) return match4am;
+    const keyStr = String(subjectName);
+
+    // 1. فحص المعرفات المصرحة بالطور أولاً
+    if ((lvl === '1am' || keyStr.endsWith('_1am')) && typeof window !== 'undefined' && window.PlatformData1AM) {
+      const m = findInMap(window.PlatformData1AM, subjectName);
+      if (m) return m;
+    }
+    if ((lvl === '2am' || keyStr.endsWith('_2am')) && typeof window !== 'undefined' && window.PlatformData2AM) {
+      const m = findInMap(window.PlatformData2AM, subjectName);
+      if (m) return m;
+    }
+    if ((lvl === '3am' || keyStr.endsWith('_3am')) && typeof window !== 'undefined' && window.PlatformData3AM) {
+      const m = findInMap(window.PlatformData3AM, subjectName);
+      if (m) return m;
+    }
+    if ((lvl === '1as' || keyStr.endsWith('_1as')) && typeof window !== 'undefined' && window.PlatformData1AS) {
+      const m = findInMap(window.PlatformData1AS, subjectName);
+      if (m) return m;
+    }
+    if ((lvl === '4am' || keyStr.endsWith('_4am')) && typeof window !== 'undefined' && window.PlatformData4AM) {
+      const m = findInMap(window.PlatformData4AM, subjectName);
+      if (m) return m;
     }
 
-    // فحص 3AS في PlatformData
+    // 2. فحص 3AS في PlatformData
     if (typeof window !== 'undefined' && window.PlatformData) {
-      if (window.PlatformData[subjectName]) return window.PlatformData[subjectName];
-      const match3as = Object.values(window.PlatformData).find(s => s.id === subjectName || s.name === subjectName || s.title === subjectName);
-      if (match3as) return match3as;
+      const m = findInMap(window.PlatformData, subjectName);
+      if (m) return m;
     }
 
-    // فحص في 4AM كحل بديل إذا لم يعثر عليه في 3AS
-    if (typeof window !== 'undefined' && window.PlatformData4AM) {
-      if (window.PlatformData4AM[subjectName]) return window.PlatformData4AM[subjectName];
-      const matchFallback = Object.values(window.PlatformData4AM).find(s => s.id === subjectName || s.name === subjectName || s.title === subjectName);
-      if (matchFallback) return matchFallback;
+    // 3. فحص احتياطي في باقي الأطوار إذا لم يعثر عليه
+    if (typeof window !== 'undefined') {
+      for (const map of [window.PlatformData4AM, window.PlatformData3AM, window.PlatformData2AM, window.PlatformData1AM, window.PlatformData1AS]) {
+        const m = findInMap(map, subjectName);
+        if (m) return m;
+      }
     }
 
     return (typeof window !== 'undefined' && window.PlatformData) ? window.PlatformData['الفلسفة'] : null;
@@ -186,26 +230,42 @@ const PlatformStore = {
    */
 
   /**
-   * جلب كافة الموارد المسجلة في المنصة مع دعم تصفية الطور (4am أو 3as)
+   * جلب كافة الموارد المسجلة في المنصة مع دعم تصفية الطور (3am | 4am | 1as | 3as)
    */
   getAllResources(levelId) {
     const lvl = levelId || (typeof window !== 'undefined' && window.appState && window.appState.level) || null;
-    let all = [];
+    const all = [];
+    const seen = new Set();
+    const pushMap = (reg) => {
+      if (!reg) return;
+      Object.values(reg).forEach(r => {
+        const rid = r.id || r.resourceId;
+        if (!seen.has(rid)) {
+          seen.add(rid);
+          all.push(r);
+        }
+      });
+    };
+
     if (typeof window !== 'undefined') {
-      if (window.PlatformRegistry) {
-        all = Object.values(window.PlatformRegistry);
-      }
-      if (window.PlatformRegistry4AM) {
-        const existingIds = new Set(all.map(r => r.id || r.resourceId));
-        Object.values(window.PlatformRegistry4AM).forEach(r => {
-          if (!existingIds.has(r.id || r.resourceId)) {
-            all.push(r);
-          }
-        });
-      }
+      pushMap(window.PlatformRegistry);
+      pushMap(window.PlatformRegistry4AM);
+      pushMap(window.PlatformRegistry3AM);
+      pushMap(window.PlatformRegistry2AM);
+      pushMap(window.PlatformRegistry1AM);
+      pushMap(window.PlatformRegistry1AS);
     }
-    if (lvl === '4am') {
+
+    if (lvl === '1am') {
+      return all.filter(r => r.levelId === '1am');
+    } else if (lvl === '2am') {
+      return all.filter(r => r.levelId === '2am');
+    } else if (lvl === '3am') {
+      return all.filter(r => r.levelId === '3am');
+    } else if (lvl === '4am') {
       return all.filter(r => r.levelId === '4am');
+    } else if (lvl === '1as') {
+      return all.filter(r => r.levelId === '1as');
     } else if (lvl === '3as') {
       return all.filter(r => r.levelId === '3as' || !r.levelId || r.level === 'الثالثة ثانوي');
     }
@@ -218,6 +278,18 @@ const PlatformStore = {
   getResourceById(resourceId) {
     if (!resourceId) return null;
     if (typeof window !== 'undefined') {
+      if (window.PlatformRegistry1AM && window.PlatformRegistry1AM[resourceId]) {
+        return window.PlatformRegistry1AM[resourceId];
+      }
+      if (window.PlatformRegistry2AM && window.PlatformRegistry2AM[resourceId]) {
+        return window.PlatformRegistry2AM[resourceId];
+      }
+      if (window.PlatformRegistry3AM && window.PlatformRegistry3AM[resourceId]) {
+        return window.PlatformRegistry3AM[resourceId];
+      }
+      if (window.PlatformRegistry1AS && window.PlatformRegistry1AS[resourceId]) {
+        return window.PlatformRegistry1AS[resourceId];
+      }
       if (window.PlatformRegistry4AM && window.PlatformRegistry4AM[resourceId]) {
         return window.PlatformRegistry4AM[resourceId];
       }
@@ -241,11 +313,12 @@ const PlatformStore = {
       if (!matchSubject) return false;
 
       // عزل صارم للأطوار لمنع أي تسرب للموارد
-      if (resolvedLevel === '4am') {
-        return r.levelId === '4am';
-      } else {
-        return r.levelId === '3as' || !r.levelId || r.level === 'الثالثة ثانوي';
-      }
+      if (resolvedLevel === '1am') return r.levelId === '1am';
+      if (resolvedLevel === '2am') return r.levelId === '2am';
+      if (resolvedLevel === '3am') return r.levelId === '3am';
+      if (resolvedLevel === '4am') return r.levelId === '4am';
+      if (resolvedLevel === '1as') return r.levelId === '1as';
+      return r.levelId === '3as' || !r.levelId || r.level === 'الثالثة ثانوي';
     });
   },
 
