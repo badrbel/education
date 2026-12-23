@@ -15,7 +15,7 @@
 تم تطوير هذا المشروع كمبادرة **تعليمية خيرية ومجانية 100% ومفتوحة المصدر** بهدف **كسر احتكار المنصات التعليمية المدفوعة في الجزائر**، وتوفير بديل مجاني، منظم، وعالي الجودة لجميع التلاميذ والطلبة دون أي اشتراكات أو قيود مالية.
 
 تجمع المنصة في مكان واحد بين الدروس المصورة، الملخصات المركزة، التمارين المحلولة، ومواضيع الامتحانات الرسمية (شهادة التعليم المتوسط `BEM` وشهادة البكالوريا `BAC`) مرتبطة بدقة مع البرنامج الدراسي الرسمي لوزارة التربية الوطنية الجزائرية.
-
+ 
 ### 🌍 In English
 This repository hosts a **free, non-profit, open-source educational platform built for students in Algeria**. It was created as a charitable initiative to **counter the monopoly of expensive paid tutoring platforms** and provide free, structured, high-quality access to curriculum-aligned lessons, summaries, exercises, and national exam preparation.
 
