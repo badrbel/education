@@ -417,9 +417,13 @@ function bootWithStudentProfile() {
 function showOnboardingScreen() {
   const screen = document.getElementById('screen-onboarding');
   if (screen) {
-    // إخفاء كل شيء آخر
-    wizardContainer && wizardContainer.classList.add('hidden');
-    screenDashboard && screenDashboard.classList.add('hidden');
+    // إخفاء جميع الشاشات الأخرى قبل إظهار شاشة اختيار الطور
+    if (typeof hideAllScreens === 'function') {
+      hideAllScreens();
+    } else {
+      wizardContainer && wizardContainer.classList.add('hidden');
+      screenDashboard && screenDashboard.classList.add('hidden');
+    }
     screen.classList.remove('hidden');
     if (typeof document !== 'undefined' && document.body && document.body.classList) {
       document.body.classList.add('onboarding-active');
@@ -2720,8 +2724,8 @@ function handleNextStep() {
   if (appState.currentStep === 1) {
     if (!appState.stage) return;
     if (appState.stage === 'متوسط') {
-      showUnavailableScreen('عذراً، محتوى الطور المتوسط قيد الإعداد والتطوير حالياً. المنصة متاحة حالياً للطور الثانوي.');
-      appState.lastStepBeforeUnavailable = 1;
+      _obSelectedLevel = '4am';
+      resetToHome();
       return;
     }
     appState.currentStep = 2;
@@ -2731,8 +2735,13 @@ function handleNextStep() {
 
   if (appState.currentStep === 2) {
     if (!appState.year) return;
-    if (appState.year === 'الأولى ثانوي' || appState.year === 'الثانية ثانوي') {
-      showUnavailableScreen(`عذراً، محتوى (${appState.year}) قيد الإعداد والتحديث. يمكنك الاستفادة من المنصة عبر اختيار مسار (الثالثة ثانوي).`);
+    if (appState.year === 'الأولى ثانوي') {
+      _obSelectedLevel = '1as';
+      resetToHome();
+      return;
+    }
+    if (appState.year === 'الثانية ثانوي') {
+      showUnavailableScreen('عذراً، محتوى (الثانية ثانوي) قيد الإعداد والتحديث. يمكنك حالياً اختيار أي طور من الطور المتوسط (1AM–4AM) أو الأولى ثانوي آداب أو الثالثة ثانوي.');
       appState.lastStepBeforeUnavailable = 2;
       return;
     }
@@ -2986,18 +2995,19 @@ function closeNoticeModal() {
 }
 
 function resetToHome() {
-  appState.currentStep = 1;
-  appState.stage = null;
-  appState.year = null;
-  appState.branch = null;
+  const profile = StudentProfile.load();
+  const nameInput = document.getElementById('onboarding-name-input');
+  if (nameInput && profile && profile.name) {
+    nameInput.value = profile.name;
+  }
+  _obSelectedLevel = (profile && profile.level) || _obSelectedLevel || '4am';
+  _obSelectedBranch = (profile && profile.branch) || _obSelectedBranch || 'آداب وفلسفة';
 
-  document.querySelectorAll('.selection-card').forEach(card => card.classList.remove('active'));
-  stepIndicator1.innerHTML = '1';
-  stepIndicator2.innerHTML = '2';
-  stepIndicator3.innerHTML = '3';
-
-  updateStepUI();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  showOnboardingScreen();
+  onboardingValidate();
+  if (typeof window !== 'undefined' && window.scrollTo) {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
 }
 
 // مستمعي النقر خارج النوافذ المنبثقة لإغلاقها
